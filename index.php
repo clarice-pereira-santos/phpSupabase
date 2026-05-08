@@ -1,11 +1,11 @@
 <?php
     $mensagem =  "";
     $tipoMensagem = "";
-    $host = "aws-1-sa-east-1.pooler.supabase.com";
+    $host = "";
     $port = "6543";
     $database = "postgres";
     $user = "postgres.nzunzeidirnerajjmrsx";
-    $password = "yf3aURjK45ElT0ea";
+    $password = "";
 try{
     $dsn = "pgsql:host=$host;port=$port;dbname=$database;sslmode=require";
     $pdo = new PDO($dsn, $user, $password);
