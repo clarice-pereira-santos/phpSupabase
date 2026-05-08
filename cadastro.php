@@ -16,6 +16,28 @@ try{
         $mensagem="falha ao conectar ao supabase!";
         $tipomensagem="erro!";
 }
+    if($_SERVER['REQUEST_METHOD'] =='POST'){
+    $nome = $_POST['nome'];
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+    $reptsenha = $_POST['reptsenha'];
+        
+        if($senha !== $reptsenha){
+            $mensagem = "As senhas não conferem!";
+            $tipoMensagem = "Erro!";
+        }else{ 
+
+    $sql ="INSERT INTO cadastro (nome, email, senha) VALUES (:nome, :email, :senha)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':nome' => $nome,
+        ':email' => $email,
+        ':senha' => $senha,
+    ]);
+    $mensagem = "cadastro realizado com sucesso!";
+    $tipoMensagem = "Sucesso!";
+    }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -37,8 +59,14 @@ try{
         <label for="reptsenha">Repetir Senha</label>
         <input type="password" id="reptsenha" name="reptsenha"><br/>
         <input type="submit" value="Entrar">
-        <input type="resert" value="Limpar"><br/>
+        <input type="reset" value="Limpar"><br/>
         <a href="index.php">Já é de casa? Entre!</a>
     </form>
+
+    <?php if($mensagem !== ""):?>
+        <script>
+            alert(<?= json_encode($mensagem) ?>)
+        </script>
+    <?php endif; ?>
 </body>
 </html>

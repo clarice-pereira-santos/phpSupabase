@@ -1,3 +1,41 @@
+<?php
+    $mensagem =  "";
+    $tipoMensagem = "";
+    $host = "aws-1-sa-east-1.pooler.supabase.com";
+    $port = "6543";
+    $database = "postgres";
+    $user = "postgres.nzunzeidirnerajjmrsx";
+    $password = "yf3aURjK45ElT0ea";
+try{
+    $dsn = "pgsql:host=$host;port=$port;dbname=$database;sslmode=require";
+    $pdo = new PDO($dsn, $user, $password);
+        $mensagem="conectado com sucesso!";
+        $tipomensagem="sucesso!";
+    }catch(PDOException $e){
+        die("erro ao conectar no supabase: ". $e->getMessage());
+        $mensagem="falha ao conectar ao supabase!";
+        $tipomensagem="erro!";
+}
+    if($_SERVER['REQUEST_METHOD'] =='POST'){
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+        $sql = "SELECT email, senha FROM cadastro WHERE
+        email = :email";
+        $stmt = $pdo->prepare($sql);
+        $stmt ->execute([
+            ':email' => $email
+        ]); 
+        $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+        if($usuario['senha'] == $senha){
+            header('location: dashboard.php');
+            exit;
+        }else{
+            $mensagem = "Usuário ou senha incorretos!";
+            $tipoMensagem = "erro!";
+        }
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -13,7 +51,7 @@
         <label for="senha">Senha</label> 
         <input type="password" id="senha" name="senha"></br>
         <input type="submit" value="Entrar">
-        <input type="resert" value="Limpar"><br/>
+        <input type="reset" value="Limpar"><br/>
         <a href="cadastro.php">Novo por aqui? Cadastre-se</a>
     </form>
 </body>
